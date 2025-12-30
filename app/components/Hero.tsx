@@ -4,11 +4,9 @@ import { Star } from "lucide-react";
 import React, { useEffect } from "react";
 import gsap from "gsap";
 
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { Features } from "@/components/features";
-import { title } from "process";
+
 // import { Navbar } from "./Navbar";
 
 interface Hero7Props {
@@ -105,9 +103,6 @@ Hero7Props) => {
 
         <div className="flex items-center gap-1 "></div>
       </div>
-
-      {/* How it works */}
-      <Features title={title} />
     </section>
   );
 };
