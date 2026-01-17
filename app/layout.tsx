@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <ToastContainer
+          position="top-center"
+          autoClose={2000}
+          newestOnTop
+          closeOnClick
+          draggable
+          theme="light"
+          style={{ zIndex: 999999 }} // <-- FIXES your issue
+        />
         {children}
       </body>
     </html>

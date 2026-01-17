@@ -19,14 +19,17 @@ interface Feature73Props {
   className?: string;
 }
 
-const Features = ({
+const HowItWorks = ({
   title,
   description,
   features,
   className,
 }: Feature73Props) => {
   return (
-    <div className="py-56 bg-[#f7e2df] flex flex-col items-center justify-center px-20 text-[#26081C]">
+    <div
+      className="py-36 bg-[#f7e2df] flex flex-col items-center justify-center px-20 text-[#26081C]"
+      id="how-It-Works"
+    >
       <div className="mb-8">
         <h2 className="mb-3 text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6 text-center  capitalize">
           {title}
@@ -39,19 +42,22 @@ const Features = ({
           </Button>
         </div>
       </div>
-      <div className="grid gap-6 md:grid-cols-3 lg:gap-8">
+      <div className="grid gap-6 md:grid-cols-3 lg:gap-8 mt-4">
         {features?.map((feature) => (
           <div
             key={feature.id}
             className="flex flex-col rounded-xl border border-border hover:scale-110 duration-200 ease-in"
           >
-            <Image
-              src={feature.image}
-              alt={feature.heading}
-              width={800}
-              height={150}
-              className="object-center  rounded-2xl"
-            />
+            <div className="relative w-full h-80">
+              <Image
+                src={feature.image}
+                alt={feature.heading}
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-center rounded-2xl"
+              />
+            </div>
 
             <div className="px-6 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12 text-[#150811]">
               <h3 className="mb-3 text-lg font-semibold md:mb-4 md:text-2xl lg:mb-6">
@@ -66,4 +72,4 @@ const Features = ({
   );
 };
 
-export { Features };
+export { HowItWorks };

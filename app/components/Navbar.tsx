@@ -1,9 +1,8 @@
 "use client";
-import * as React from "react";
-import Link from "next/link";
-import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react";
-import { useIsMobile } from "../hooks/use-mobile";
 
+import { Menu, MenuIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -13,115 +12,276 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-const components: { title: string; href: string; description: string }[] = [
-  {
-    title: "Alert Dialog",
-    href: "/docs/primitives/alert-dialog",
-    description:
-      "A modal dialog that interrupts the user with important content and expects a response.",
-  },
-  {
-    title: "Hover Card",
-    href: "/docs/primitives/hover-card",
-    description:
-      "For sighted users to preview content available behind a link.",
-  },
-  {
-    title: "Progress",
-    href: "/docs/primitives/progress",
-    description:
-      "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
-  },
-  {
-    title: "Scroll-area",
-    href: "/docs/primitives/scroll-area",
-    description: "Visually or semantically separates content.",
-  },
-  {
-    title: "Tabs",
-    href: "/docs/primitives/tabs",
-    description:
-      "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
-  },
-  {
-    title: "Tooltip",
-    href: "/docs/primitives/tooltip",
-    description:
-      "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
-  },
-];
-export function Navbar() {
-  const isMobile = useIsMobile();
-  return (
-    <NavigationMenu viewport={isMobile}>
-      <NavigationMenuList className="flex-wrap">
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>Home</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid gap-2 md:w-100 lg:w-125 lg:grid-cols-[.75fr_1fr]">
-              <li className="row-span-3">
-                <NavigationMenuLink asChild>
-                  <a
-                    className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
-                    href="/"
-                  >
-                    <div className="mb-2 text-lg font-medium sm:mt-4">
-                      shadcn/ui
-                    </div>
-                    <p className="text-muted-foreground text-sm leading-tight">
-                      Beautifully designed components built with Tailwind CSS.
-                    </p>
-                  </a>
-                </NavigationMenuLink>
-              </li>
-              <ListItem href="/docs" title="Introduction">
-                Re-usable components built using Radix UI and Tailwind CSS.
-              </ListItem>
-              <ListItem href="/docs/installation" title="Installation">
-                How to install dependencies and structure your app.
-              </ListItem>
-              <ListItem href="/docs/primitives/typography" title="Typography">
-                Styles for headings, paragraphs, lists...etc
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { supabase } from "@/lib/supabaseClient";
 
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="/docs">Docs</Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="/book">Book a session</Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link href="/bookings">View Bookings</Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
-  );
+interface Navbar5Props {
+  className?: string;
 }
-function ListItem({
-  title,
-  children,
-  href,
-  ...props
-}: React.ComponentPropsWithoutRef<"li"> & { href: string }) {
+
+const Navbar = ({ className }: Navbar5Props) => {
+  const [navBg, setNavBg] = useState(false);
+  useEffect(function () {
+    const handler = () => {
+      if (window.scrollY > 90) setNavBg(true);
+      if (window.scrollY < 90) setNavBg(false);
+    };
+    window.addEventListener("scroll", handler);
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  const [useLightText, setUseLightText] = useState(true);
+
+  const isDarkColor = (rgb: string) => {
+    const [r, g, b] = rgb.match(/\d+/g)!.map(Number);
+    const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+    return brightness < 140;
+  };
+
+  useEffect(() => {
+    const onScroll = () => {
+      const vh = window.innerHeight;
+
+      // 🔒 BEFORE first 100vh → FORCE light text
+      if (window.scrollY < vh) {
+        setUseLightText(true);
+        return;
+      }
+
+      // 🔓 AFTER first 100vh → detect background
+      let el = document.elementFromPoint(window.innerWidth / 2, 90);
+
+      while (el) {
+        const bg = getComputedStyle(el).backgroundColor;
+
+        if (bg && bg !== "rgba(0, 0, 0, 0)") {
+          setUseLightText(isDarkColor(bg));
+          break;
+        }
+
+        el = el.parentElement;
+      }
+    };
+
+    window.addEventListener("scroll", onScroll);
+    onScroll(); // initial run
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const menu = [
+    {
+      title: "Home",
+      href: "/",
+    },
+    {
+      title: "How it Works",
+      href: "#how-It-Works",
+    },
+    {
+      title: "Why US",
+      href: "#why-us",
+    },
+    {
+      title: "Testimonial",
+      href: "#testimonial",
+    },
+    {
+      title: "Instructors",
+      href: "#instructors",
+    },
+    {
+      title: "Admin",
+      href: "/admin",
+    },
+  ];
+
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  console.log(currentUser);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session) {
+        setCurrentUser(null);
+        setAuthLoading(false);
+        return;
+      }
+
+      const { data } = await supabase
+        .from("profiles")
+        .select("first_name")
+        .eq("id", session.user.id)
+        .single();
+
+      setCurrentUser(data?.first_name ?? null);
+      setAuthLoading(false);
+    };
+    getUser();
+  }, []);
+
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  }
+
   return (
-    <li {...props}>
-      <NavigationMenuLink asChild>
-        <Link href={href}>
-          <div className="text-sm leading-none font-medium">{title}</div>
-          <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">
-            {children}
-          </p>
-        </Link>
-      </NavigationMenuLink>
-    </li>
+    <section className="relative">
+      <div
+        className={`cursor-pointer fixed top-10 left-0 w-full h-[6vh] z-9999 transition-colors duration-200
+    ${navBg ? "bg-[#efbec673] shadow-md" : "bg-transparent"}
+    ${useLightText ? "text-[#f7e2df]" : "text-[#26081C]"}
+  `}
+      >
+        <div className="max-w-full mx-auto px-10">
+          {/* Desktop Menu */}
+          <nav className="hidden items-center justify-between over lg:flex">
+            <a href="/" className="flex items-center gap-2">
+              {/* Logo */}
+              <div className="relative w-10 h-10 ">
+                <Image
+                  src="/pianoLogo.png"
+                  sizes="40px"
+                  fill
+                  className="object-center rounded-4xl"
+                  alt="Piano Image"
+                />
+              </div>
+              <span className="text-lg font-semibold tracking-tighter ">
+                Piano Slot
+              </span>
+            </a>
+            <div className="flex items-center text-5xl leading-0">
+              <NavigationMenu className="">
+                <NavigationMenuList>
+                  {menu.map((item) => renderMenuItem(item))}
+                </NavigationMenuList>
+              </NavigationMenu>
+            </div>
+            {/* <div className="flex gap-2">
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="hover:bg-[#41CC00] bg-transparent "
+              >
+                <Link href="/login">Log in</Link>
+              </Button>
+
+              <Button asChild size="sm">
+                <Link href="/register">Register</Link>
+              </Button>
+            </div> */}
+            <div className="flex gap-2">
+              {authLoading ? null : !currentUser ? (
+                <>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="hover:bg-[#41CC00] bg-transparent "
+                  >
+                    <Link href="/login">Log In</Link>
+                  </Button>
+
+                  <Button asChild size="sm">
+                    <Link href="/register">Register</Link>
+                  </Button>
+                </>
+              ) : (
+                <div className="flex items-center justify-center gap-2">
+                  <p className="text-sm font-semibold">
+                    Welcome, {currentUser}
+                  </p>
+                  <Button variant="outline" size="sm" onClick={handleLogout}>
+                    Logout
+                  </Button>
+                </div>
+              )}
+            </div>
+          </nav>
+          <div className="block lg:hidden">
+            <div className="flex items-center justify-between">
+              {/* Logo */}
+              <a href="/" className="flex items-center gap-2">
+                <Image
+                  src="/pianoLogo.png"
+                  width={50}
+                  height={100}
+                  className="rounded-4xl"
+                  alt="Piano Image"
+                />
+              </a>
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="pointer-events-auto"
+                  >
+                    <Menu className="size-4" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent className="overflow-y-auto">
+                  <SheetHeader>
+                    <SheetTitle>
+                      <a href="/" className="flex items-center gap-2">
+                        <Image
+                          src="/pianoLogo.png"
+                          width={50}
+                          height={100}
+                          className="rounded-4xl"
+                          alt="Piano Image"
+                        />
+                      </a>
+                    </SheetTitle>
+                  </SheetHeader>
+                </SheetContent>
+              </Sheet>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
-}
+};
+
+const renderMenuItem = (item: any) => {
+  if (item.menu) {
+    return (
+      <NavigationMenuItem key={item.title} className="">
+        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuContent className=""></NavigationMenuContent>
+      </NavigationMenuItem>
+    );
+  }
+
+  return (
+    <NavigationMenuItem
+      key={item.title}
+      className="hover:outline-2 hover:outline-[#f7e2df] rounded-3xl"
+    >
+      <NavigationMenuLink
+        href={item.href}
+        className="bg-transparent  group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium"
+      >
+        {item.title}
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  );
+};
+
+export default Navbar;

@@ -1,8 +1,8 @@
 import { HeroPage } from "./components/Hero";
-import { Features } from "@/components/features";
-import { title } from "process";
+import { HowItWorks } from "@/components/howItWorks";
 import { WhyLearnWithUs } from "@/components/whyLearnWithUs";
 import { Testimonial } from "@/components/testimonial";
+import { Footer } from "@/components/footer";
 import { Instructors } from "@/components/instructors";
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
     <div className="overflow-x-hidden">
       <HeroPage />
       {/* How it works */}
-      <Features
+      <HowItWorks
         title="Start your piano journey in three simple steps"
         description="From choosing your instructor to reserving your lesson, booking is designed to feel natural — so you can focus on playing, not paperwork."
         features={[
@@ -62,6 +62,17 @@ export default function Home() {
         description=" Every instructor brings patience, encouragement, and experience — so
           whether you're learning for the first time or returning after years,
           you're in good hands."
+      />
+
+      {/* Footer */}
+      <Footer
+        heading="Ready to Start Your Piano Journey?"
+        description="Take the first step — small, steady progress begins with one lesson.
+          We’ll guide you every note of the way."
+        button={{
+          text: "Book your First Lesson",
+          url: "/book",
+        }}
       />
     </div>
   );

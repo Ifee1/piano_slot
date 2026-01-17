@@ -7,6 +7,7 @@ type Instructor = {
   name: string;
   experience: string;
   bio: string;
+  image: string;
 };
 
 type Lesson = {
@@ -26,13 +27,16 @@ type Booking = {
 type BookingState = {
   selectedInstructor: Instructor | null;
   selectedLesson: Lesson | null;
+  selectedDate: Date | null;
+  setSelectedDate: (date: Date | null) => void;
 
   selectedTimeSlot: AvailabilityWindow | null;
+  selectTimeSlot: (slot: AvailabilityWindow | null) => void;
 
-  selectTimeSlot: (slot: AvailabilityWindow) => void;
+  // selectTimeSlot: (slot: AvailabilityWindow) => void;
 
-  selectInstructor: (instructor: Instructor) => void;
-  selectLesson: (lesson: Lesson) => void;
+  selectInstructor: (instructor: Instructor | null) => void;
+  selectLesson: (lesson: Lesson | null) => void;
 
   booking: Booking[];
   addBooking: (booking: Booking) => void;
@@ -60,6 +64,12 @@ export const useBookingStore = create(
           selectedLesson: null,
 
           selectedTimeSlot: null,
+        }),
+      selectedDate: null,
+      setSelectedDate: (date) =>
+        set({
+          selectedDate: date,
+          selectedTimeSlot: null, // important
         }),
 
       selectLesson: (lesson) =>

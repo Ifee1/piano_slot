@@ -8,7 +8,10 @@ interface Testimonial4Props {
 
 const Testimonial = ({ className }: Testimonial4Props) => {
   return (
-    <section className="py-16 bg-[#f7e2df] flex flex-col items-center justify-center px-20 text-[#26081C]">
+    <section
+      className="py-16 bg-[#f7e2df] flex flex-col items-center justify-center px-20 text-[#26081C]"
+      id="testimonial"
+    >
       <h1 className="text-3xl md:text-5xl font-bold mb-4 pt-12">
         What learners are saying
       </h1>
@@ -21,13 +24,16 @@ const Testimonial = ({ className }: Testimonial4Props) => {
       <div className="container">
         <div className="flex flex-col gap-6">
           <div className="grid grid-cols-1 items-stretch gap-x-0 gap-y-2 lg:grid-cols-3 lg:gap-4">
-            <Image
-              width={400}
-              height={400}
-              src="/testimonial.jpg"
-              alt="placeholder"
-              className=" w-full rounded-md object-cover h-auto"
-            />
+            <div className="relative w-full h-120">
+              <Image
+                src="/testimonial.jpg"
+                alt="placeholder"
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                fill
+                className="object-center rounded-2xl"
+              />
+            </div>
+
             <Card className="col-span-2 flex items-center justify-center p-4 bg-[#26081C]">
               <div className="flex flex-col gap-4">
                 <q className="text-xl font-medium lg:text-3xl">
@@ -57,13 +63,15 @@ const Testimonial = ({ className }: Testimonial4Props) => {
               </CardContent>
               <CardFooter>
                 <div className="flex gap-4 leading-5">
-                  <Image
-                    width={50}
-                    height={30}
-                    src="/avatar2.jpg"
-                    alt="avatar Testimonial"
-                    className="w-10 rounded-full object-cover"
-                  />
+                  <div className="relative w-10 h-10">
+                    <Image
+                      src="/avatar2.jpg"
+                      alt="avatar Testimonial"
+                      fill
+                      sizes="40px"
+                      className="object-center rounded-full"
+                    />
+                  </div>
 
                   <div className="text-sm">
                     <p className="font-medium">Sarah Agu</p>
@@ -82,13 +90,15 @@ const Testimonial = ({ className }: Testimonial4Props) => {
               </CardContent>
               <CardFooter>
                 <div className="flex gap-4 leading-5">
-                  <Image
-                    width={50}
-                    height={30}
-                    src="/avatar1.jpg"
-                    alt="avatar Testimonial"
-                    className="w-10 rounded-full object-cover"
-                  />
+                  <div className="relative w-10 h-10">
+                    <Image
+                      src="/avatar1.jpg"
+                      alt="avatar Testimonial"
+                      fill
+                      sizes="40px"
+                      className="object-center rounded-full"
+                    />
+                  </div>
                   <div className="text-sm">
                     <p className="font-medium">Daniel Kehinde</p>
                     <p className="text-muted-foreground">Chorister</p>
@@ -106,13 +116,15 @@ const Testimonial = ({ className }: Testimonial4Props) => {
               </CardContent>
               <CardFooter>
                 <div className="flex gap-4 leading-5">
-                  <Image
-                    width={50}
-                    height={30}
-                    src="/avatar3.jpg"
-                    alt="avatar Testimonial"
-                    className="w-10 rounded-full object-cover"
-                  />
+                  <div className="relative w-10 h-10">
+                    <Image
+                      src="/avatar3.jpg"
+                      alt="avatar Testimonial"
+                      fill
+                      sizes="40px"
+                      className="object-center rounded-full"
+                    />
+                  </div>
                   <div className="text-sm">
                     <p className="font-medium">David Musa</p>
                     <p className="text-muted-foreground">Software Developer</p>

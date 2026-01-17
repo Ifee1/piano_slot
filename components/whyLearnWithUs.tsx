@@ -24,18 +24,22 @@ const WhyLearnWithUs = ({
   buttonPrimary,
 }: Feature2Props) => {
   return (
-    <section className="py-16 bg-[#26081C] flex flex-col items-center justify-center px-20 text-[#f7e2df]">
+    <section
+      className="py-36 bg-[#26081C] flex flex-col items-center justify-center px-20 text-[#f7e2df]"
+      id="why-us"
+    >
       <div className="container">
         <div className="grid items-center gap-8 md:gap-16 lg:grid-cols-2">
-          <div>
+          <div className="relative w-full h-130">
             <Image
-              width={400}
-              height={600}
               src={imageSrc}
               alt={imageAlt}
-              className="w-full rounded-md object-cover"
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              fill
+              className="object-center rounded-2xl"
             />
           </div>
+
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left gap-8">
             <h2 className="text-4xl font-semibold text-balance lg:text-5xl">
               {title}

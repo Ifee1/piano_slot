@@ -1,11 +1,15 @@
 "use client";
 
-import { Star } from "lucide-react";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import gsap from "gsap";
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import dynamic from "next/dynamic";
+import { supabase } from "@/lib/supabaseClient";
+const Navbar = dynamic(() => import("./Navbar"), {
+  ssr: false,
+});
 
 // import { Navbar } from "./Navbar";
 
@@ -14,7 +18,6 @@ interface Hero7Props {
   description?: string;
   button?: {
     text: string;
-    url: string;
   };
   reviews?: {
     count: number;
@@ -31,7 +34,6 @@ const HeroPage = ({
   description = "Learn from supportive instructors who meet you where you are. Whether  you're just starting or returning to the keys, we're here to guide every note.",
   button = {
     text: "Book a Lesson",
-    url: "/register",
   },
 }: //
 Hero7Props) => {
@@ -44,15 +46,6 @@ Hero7Props) => {
       stagger: 0.5, // each element appears 0.3s after the previous
     });
   }, []);
-  useEffect(() => {
-    gsap.from(".hero-tinyImages", {
-      x: -70, // start 50px below
-      opacity: 0, // start invisible
-      duration: 1.2,
-      ease: "power3.out",
-      delay: 3,
-    });
-  }, []);
 
   useEffect(() => {
     gsap.from(".hero-tinyText", {
@@ -63,10 +56,31 @@ Hero7Props) => {
       delay: 2,
     });
   }, []);
+
+  const [currentUser, setCurrentUser] = useState<any>(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
+      if (!session) {
+        setCurrentUser(null);
+        return;
+      }
+      setCurrentUser(session.user);
+    };
+    getUser();
+  }, []);
+
   return (
-    <section className="relative sm:py-16 lg:py-26 bg-cover bg-center h-screen text-white">
-      <div className="absolute top-0 left-0 w-full z-30">
-        {/* <Navbar /> */}
+    <section
+      className="relative sm:py-16 lg:py-40 bg-cover bg-center h-screen text-white"
+      id="hero"
+    >
+      <div className="absolute top-0 left-0 w-full z-30 h-[6vh]">
+        <Navbar />
       </div>
       <Image
         src="/heroImage.jpg"
@@ -95,7 +109,10 @@ Hero7Props) => {
             size="lg"
             className="mt-10 hover:scale-120 duration-500 hover:bg-[#D5FFF3] hover:text-black"
           >
-            <a className="align-center text-2xl" href={button.url}>
+            <a
+              className="align-center text-2xl"
+              href={currentUser ? "/book" : "/register"}
+            >
               {button.text}
             </a>
           </Button>
